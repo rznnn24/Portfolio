@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700&display=swap');
+
+:root{
+    --main-color:#ff0000; /*#ff4b5c*/
+    --white:#ff0000;
+    --text-color:#f6f6f6;
+    --bg-color:#080808;
+    --second-bg-color:#151515;
+    --light-color:#ed0000;
+	color: white;
+} 
+*{
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-transform: capitalize;
+    transition: all .2s linear;
+    text-decoration: none;
+}
+::-webkit-scrollbar{
+    width: 1rem;
+    height: 10rem;
+}
+::-webkit-scrollbar-track{
+    color: transparent;
+}
+::-webkit-scrollbar-thumb{
+    color: var(--main-color);
+}
+html{
+    font-size: 63.5%;
+    scroll-behavior: smooth;
+}
+body{
+    background-color: var(--bg-color);
+}
+.header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 5%;
+    margin-bottom: 2rem;
+}
+.logo{
+    font-size: 2rem;
+    color: var(--text-color);
+    text-transform: capitalize;
+    font-weight: 600;
+}
+.logo span{
+    color: var(--main-color);
+    text-transform: capitalize;
+}
+.header .navbar a{
+    font-size: 1.5rem;
+    color: var(--text-color);
+    text-transform: capitalize;
+    font-weight: 500;
+    margin: 0 1rem;
+}
+.header .navbar a#Home{
+    color: var(--main-color);
+    text-decoration: underline;
+}
+.header .navbar a:hover{
+    color: var(--main-color);
+    text-decoration: underline;
+}
+section{
+    padding:5rem 5%;
+}
+.home{
+    min-height: 110vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5rem;
+}
+.home .content{
+    display: flex;
+    flex-flow: column;
+    align-items: start;
+    justify-content: center;
+    gap: 1rem;
+}
+.home .content h1{
+    font-size: 4rem;
+    color: var(--text-color);
+    text-transform: capitalize;
+}
+.home .content h1 span{
+    color: var(--main-color);
+}
+.home .content h3{
+    font-size: 2rem;
+    color: var(--text-color);
+    text-transform: capitalize;
+}
+.home .content p{
+    color: var(--text-color);
+    font-size: 1.2rem;
+    text-transform: lowercase;
+    line-height: 1.5;
+    width: 50rem;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+.home .content .flex-btn{
+    display: inline-block;
+
+}
+.home .content .flex-btn .btn{
+    color: var(--main-color);
+    background-color: var(--bg-color);
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    border: .2rem solid var(--main-color);
+    border-radius: 0rem;
+}
+.home .content .flex-btn .btn.hire{
+    background-color: var(--main-color);
+    color: var(--text-color);
+    border: none;
+}
+.home .content .flex-btn .btn:hover{
+    background-color: var(--main-color);
+    color: var(--text-color);
+    border: none;
+    box-shadow: .1rem .5rem 1rem var(--main-color);
+}
+.home .content .icons{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.home .content .icons i{
+    color: var(--main-color);
+    font-size: 2rem;
+    border: .2rem solid var(--main-color);
+    padding: 1rem;
+    border-radius: 50%;
+}
+.home .content .icons i:hover{
+    cursor: pointer;
+    background-color: var(--main-color);
+    color: var(--text-color);
+    box-shadow: .1rem .5rem 1rem var(--main-color);
+}
+.home img{
+    border-radius: 50%;
+    height: 45rem;
+    width: 45rem;
+    object-fit: cover;
+    box-shadow: 0 0 2.5rem var(--main-color);
+}
+.home img:hover{
+    box-shadow: 0 0 2.5rem var(--main-color),
+                0 0 5rem var(--main-color),
+                0 0 10rem var(--main-color);
+}
+.text-animation{
+    font-size: 2rem;
+    color: var(--text-color);
+    
+    min-width: 28rem;
+    font-weight: 600;
+}
+.text-animation span{
+    position: relative;
+}
+.text-animation span::before{
+    content: "web developer";
+    color: var(--main-color);
+    animation: words 20s infinite;
+}
+.text-animation span::after{
+    content: "";
+    background-color: var(--bg-color);
+    position: absolute;
+    width: calc(100% + 8px);
+    height: 100%;
+    border-left: 3px solid var(--bg-color);
+    right: -8px;
+    animation: cursor 0.6s infinite,
+                typing 20s steps(14) infinite;
+}
+@keyframes cursor{
+    to{
+        border-left: 2px solid var(--main-color);
+    }
+}
+@keyframes words{
+    0%, 
+    20%{
+        content:"Network Administrator";
+    }
+    21%,
+    40%{
+        content:"Technical Support";
+    }
+    41%,
+    60%{
+        content: "UI / UX Designer";
+    }
+    61%, 
+    80%{
+        content:"IT Technician";
+    }
+    81%,
+    100%{
+        content:"Frontend Developer";
+    }
+}
+@keyframes typing{
+    10%,
+    15%,
+    30%,
+    35%,
+    50%,
+    55%,
+    70%,
+    75%,
+    90%,
+    95%{
+        width: 0;
+    }
+    5%,
+    20%,
+    25%,
+    40%,
+    45%,
+    60%,
+    65%,
+    80%,
+    85%{
+        width: calc(100% + 8px);
+    }
+}
+.menu i{
+    color: var(--white);
+    font-size: 2rem;
+    display: none;
+}
+.menu i:hover{
+    color: var(--main-color);
+    text-shadow: .1rem .5rem 1rem var(--main-color);
+}
+
+.about{
+    padding-top: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-flow: column;
+    min-height: 100vh;
+    background-color: var(--second-bg-color);
+}
+
+.about .heading{
+    font-size: 5rem;
+    color: var(--text-color);
+    margin-bottom: 7rem;
+}
+.about .timeline-items{
+    max-width: 75rem;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+}
+.about .timeline-items::before{
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 100%;
+    background-color: var(--main-color);
+    left: calc(50% - 1px);
+}
+.about .timeline-items .timeline-item{
+    margin-bottom: 4rem;
+    width: 100%;
+    position: relative;
+}
+.about .timeline-items .timeline-item:last-child{
+    margin-bottom: 0;
+}
+.about .timeline-items .timeline-item:nth-child(odd){
+    padding-right: calc(50% + 30px);
+    text-align: center;
+}
+
+.about .timeline-items .timeline-item:nth-child(even){
+    padding-left: calc(50% + 30px);
+    text-align: center;
+}
+.about .timeline-items .timeline-item .timeline-dot{
+    position: absolute;
+    left: calc(50% - 8px);
+    top: 10px;
+    height: 2rem;
+    width: 2rem;
+    border-radius: 50%;
+    background-color: var(--main-color);
+}
+.about.timeline-items .timeline-item .timeline-date{
+    color: var(--text-color);
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+.about .timeline-items .timeline-item .timeline-content{
+    padding: 1rem;
+    width: 35rem;
+    border: .2rem solid var(--main-color);
+    border-radius: 3rem;
+    transition: .5s ease-in-out;
+}
+
+.about .timeline-items .timeline-item .timeline-content:hover{
+    cursor: pointer;
+    scale: 1.1;
+    box-shadow: 0 0 25px var(--main-color),
+                0 0 50px var(--main-color);
+
+}
+
+.about .timeline-items .timeline-item .timeline-content h3{
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+.about .timeline-items .timeline-item .timeline-content p{
+    font-size: 1.1rem;
+    color: var(--text-color);
+    line-height: 2;
+    text-transform: lowercase;
+}
+.reflection{
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    padding: 5rem 5%;
+    display: flex;
+    flex-flow: column;
+    text-transform: capitalize;
+    align-items: center;
+    justify-content: center;
+}
+.reflection .heading{
+    color: var(--text-color);
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.reflection .box-container{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    text-align: justify;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+}
+.reflection .box-container .box{
+    background-color: var(--main-color);
+    width: 70rem;
+    min-height: 25rem;
+    padding: 2rem 3rem;
+    border-radius: 3rem;    
+    border: .2rem solid var(--main-color);
+    transition: .5s ease-in-out;
+}
+.reflection .box-container .box:hover{
+    background-color: var(--white);
+    box-shadow: .1rem .5rem 1rem var(--main-color);
+    scale: 1.1;
+}
+.reflection .box-container .box h3{
+    font-size: 1.7rem;
+    color: var(--text-color);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.reflection .box-container .box p{
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    line-height: 1.8;
+    text-transform: none;
+}
+.reflection .box-container .box:hover p,
+.reflection .box-container .box:hover h3
+{
+    color: var(--bg-color);
+}
+.projects{  
+    min-height: 100vh;
+    background-color: var(--second-bg-color);
+	text-align: center;
+    padding: 5rem 5%;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+}
+.projects .heading{
+    color: var(--text-color);
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.projects .box-container{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    margin: 2rem 0;
+}
+.projects .box i{
+    margin-right: .8rem;
+}
+.projects .box .skills{
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+.projects .box-container .box img{
+    height: 8rem;
+    width: 8rem;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: .1rem .5rem 1rem var(--main-color);
+    border: .2rem solid var(--main-color);
+}
+.projects .box-container .box{
+    background-color: var(--bg-color);
+    border-radius: 2rem;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+    padding: 3rem 1rem;
+    width: 30rem;
+    border: .1rem solid var(--main-color);
+
+}
+.projects .box-container .box h3{
+    color: var(--text-color);
+    font-size: 1.8rem;
+}
+.projects .box-container .box p{
+    color: var(--text-color);
+    font-size: 1.2rem;
+    line-height: 2;
+    text-transform: lowercase;
+}
+.projects .box-container .box .stars i{
+    color: gold;
+    font-size: 1rem;
+    margin: 1rem 0;
+}
+
+.projects .box-container .box:hover{
+    box-shadow: 0 0 25px var(--main-color),
+                0 0 50px var(--main-color);
+    transform: translateY(-2rem);
+    cursor: pointer;
+}
+.contact{
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    padding: 5rem 5%;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+}
+.contact .heading{
+    color: var(--text-color);
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.contact .heading span{
+    color: var(--main-color);
+}
+.contact a, .contact.icons{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact .form-container{
+    width: 100%;
+}
+.contact .form-container form{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    width: 100%;
+}
+.contact .form-container form .inputs,
+.contact .form-container form .text{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 49%;
+}
+
+.contact .form-container form .inputs .input,
+.contact .form-container form .text textarea{
+    background-color: var(--bg-color);
+    border: none;
+    padding: 1rem;
+    border-radius: 1rem;
+    width: 90%;
+    border: .1rem solid var(--main-color);
+    outline: none;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    text-transform: capitalize;
+}
+
+.contact .form-container form .text textarea{
+    height: 15rem;
+    resize: none;
+}
+.contact .form-container form .text .btn{
+    color: var(--text-color);
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    border-radius: 3rem;
+    background-color: var(--main-color);
+    box-shadow: 0 0 25px var(--main-color);
+}
+.contact .form-container form .text .btn:hover{
+    box-shadow: 0 0 25px var(--main-color),
+                0 0 25px var(--main-color),
+                0 0 50px var(--main-color);
+
+}
+
+.footer{
+    background-color: var(--second-bg-color);
+    padding: 5rem 5%;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+.footer .icons i{
+    font-size: 2rem;
+    color: var(--text-color);
+    margin: 0 1rem;
+}
+.footer .icons i:hover{
+    color: var(--main-color);
+}
+.footer .navbar{
+    margin:2rem 0;
+}
+.footer .navbar a{
+    font-size: 1.5rem;
+    color: var(--text-color);
+    text-transform: capitalize;
+    font-weight: 500;
+    margin:2rem 1rem;
+
+}
+
+.footer .navbar a:hover{
+    color: var(--main-color);
+    text-decoration: underline;
+}
+.footer .credit p{
+    font-size: 1.3rem;
+    color: var(--light-color);
+    text-transform: capitalize;
+}
+.footer .credit p i,
+.footer .credit p span{
+    color: var(--main-color);
+}
+
+
+
+@media(max-width:990px){
+    html{
+        font-size: 55.5%;
+} 
+    .home{
+        flex-flow: column-reverse;
+        padding: 8rem 0;
+         padding-top: 15rem;
+    }
+}
+
+/* Responsive */
+@media(max-width:700px){
+    html{
+        font-size: 50.5%;
+    }
+    .home img{
+        height: 35rem;
+        width: 35rem;
+    }
+    .home{
+        padding: 8rem 0;
+    }
+    section{
+        padding: 1rem;
+    }
+    .header{
+        position: relative;
+        padding: 0;
+    }
+    .header .logo,
+    .header .menu{
+        padding: 1rem;
+    }
+    .menu i{
+        display: flex;
+    }
+    .header .navbar.active{
+        display: grid;
+    }
+    .header .navbar{
+        position: absolute;
+        top: 7rem;
+        display: none;
+        text-align: center;
+        justify-content: center;
+        background-color: var(--main-color);
+        width: 100%;
+        gap: 2rem;
+        padding: 1rem;
+    }
+    .header .navbar a#Home{
+        color: var(--text-color);
+        text-decoration: none;
+    }
+    .header .navbar a{
+        width: 100%;
+        padding: 1rem;
+    }
+    .header .navbar a:hover,
+    .header .navbar a#Home:hover
+    {
+        background-color: var(--white);
+        color: var(--main-color);
+        text-decoration: none;
+
+        
+    }
+}
+@media(max-width:450px){
+    
+    .home .content p{
+        width: 35rem;
+    }
+    .education .timeline-items{
+        display: grid;
+
+    }
+    .contact .form-container form{
+        display: grid;
+       
+    }
+    .contact .form-container form .inputs,
+    .contact .form-container form .text{
+    width: 100%;
+}
+.contact .form-container form .inputs .input,
+.contact .form-container form .text textarea{
+   
+    width: 100%;
+}
+.contact{
+    padding: 1rem 0;
+}
+}
+
+
+</style>
+<body>
+    <header class="header">
+        <a href="#" class="logo"><span>PORTFOLIO</span></a>
+        <div class="menu">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+        </div>
+        <nav class="navbar">
+            <a href="#Home">home</a>
+            <a href="#About">about</a>
+            <a href="#Projects">projects</a>
+            <a href="#Reflection">reflection</a>
+            <a href="#Contact">contact</a>
+        </nav>
+    </header>
+
+    <section class="home" id="Home">
+        <div class="content">
+            <h1>Hello, I am <span>Renante</span></h1>
+            <h2 class="text-animation">I'm a <span></span></h2>
+            <h2>STI COLLEGE FAIRVIEW</h2>
+            <div class="icons">
+                <a href="https://www.facebook.com/renante.borja.2025" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://github.com/rznnn24" target="_blank"><i class="fab fa-github"></i></a>
+				<a href="https://mail.google.com/mail/u/0/#inbox" target="_blank"><i class="fa-solid fa-at"></i></a>
+                <a href="https://www.instagram.com/_rnbrj/" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <!--<div class="flex-btn">
+                <a href="#Contact" class="btn hire">hire me</a>
+                <a href="#Download" class="btn">Download CV</a>
+            </div>-->
+        </div>
+        <img src="image.jpg" alt="">
+    </section>
+
+    
+    <section class="about" id="About">
+        <h2 class="heading">About Me</h2>
+        <div class="timeline-items">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h2>BACKGROUND</h2>
+                    <h3>Currently pursuing a Bachelor of Science in Information Technology at STI College Fairview.</h3>
+                    <h3>Interested in Web design and Technical Support and other non-coding related fields.</h3>   
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h2>CAREER OBJECTIVE</h2>
+                    <h3>My goal is to become a skilled and successful IT Professional specializing in UI/UX Design. and Technical Support while continously improving my skills and knowledge and problem-solving abilities.</h4>   
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>TECHNICAL SKILLS</h3>
+                    <i class="fa-brands fa-html5">HTML</i>
+                    <i class="fa-brands fa-css3-alt">CSS</i>
+                    <i class="fa-brands fa-java">Java</i>
+                    <i class="fa-solid fa-database">SQL</i>
+                    <br>
+                    <h3>DEVELOPMENT TOOLS</h3>
+                    <i class="fa-brands fa-figma">Figma</i>
+                    <i class="fa-brands fa-github">GitHub</i>
+                    <i class="fa-brands fa-discord">Discord</i>
+
+                </div>
+            </div>
+        <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h2>NON-TECHNICAL SKILLS</h2>
+                    <h3>Effective Communication and Teamwork Skills</h3>
+                    <h3>Problem-solving</h3>
+                    <h3>Critical Thinking Abilities</h3>
+                    <h3>Adaptability and willingness to learn new technologies.</h3>
+                    <h3>Team Player</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="Projects">
+        <h2 class="heading">Projects</h2>
+        <div class="box-container">
+            <div class="box">
+                <h2>PERSONAL PORTFOLIO</h2>
+                <h2>I created a personal portfolio website to showcase my skills and projects.</h2><br>
+                <span><i class="fa-brands fa-html5"></i>HTML</span>
+                <span><i class="fa-brands fa-css3-alt"></i>CSS</span>
+                <span><i class="fa-brands fa-js"></i>JavaScript</span>
+            </div>
+            <div class="box">
+                <h2>SNIP N FLUFF</h2>
+                <h2><span>(Technopreneurship)</span></h2>
+            </div>
+            <div class="box">
+                <h2>COMPUTERIZED SALES AND INVENTORY FOR 4Sisters Store</h2>
+                <h2><span>(Mini Capstone)</span></h2>
+            </div>
+            <div class="box">
+                <h2>Online Booking and Appointment With Record Management System For Riontech Security System Services</h2>
+                <h2><span>(Capstone Project 1)</span></h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="reflection" id="Reflection">
+        <h2 class="heading">Reflection</h2>
+        <div class="box-container">
+            <div class="box">
+                <h3>Learning and Experience in BSIT Studies</h3>
+                <p>Throughout my journey as a Bachelor of Science in Information Technology (BSIT) student, I learned many important concepts and skills from different fields and aspects of Information Technology. This course helped me understand that IT is not only about programming but also about problem-solving, communication, creativity, teamwork, and continuous learning. I gained knowledge in web development, database management, computer hardware, networking, system analysis, programming, and software applications. Each subject contributed to my growth and improved my understanding of how technology works in real-life situations.</p>
+                <p>I learned was web development using HTML, CSS, and JavaScript. I learned how to design responsive and user-friendly websites while improving my creativity and technical skills. In database management, I learned how to organize, store, and retrieve information efficiently using MySQL. I also gained knowledge in computer hardware and troubleshooting, where I learned how to identify and solve technical issues involving computers and devices. In networking, I understood the importance of internet connectivity, communication between devices, and network security. These lessons gave me a broader understanding of how different areas of IT are connected and work together.</p>
+                <p>During my studies, I faced several challenges that tested my patience and determination. Some programming lessons and coding activities were difficult to understand at first, especially when errors appeared in my projects. I also experienced problems with website responsiveness, debugging, database connections, and managing time during project deadlines. There were moments when I felt overwhelmed because IT requires both technical and analytical thinking. However, these challenges taught me the importance of perseverance, discipline, and problem-solving.</p>
+                <p>My experience as a BSIT student helped me grow academically, technically, and personally. I realized that Information Technology is a broad and constantly evolving field that requires dedication, adaptability, and continuous learning. This journey inspired me to continue improving my knowledge and skills so I can become a competent IT professional in the future. Through all the lessons, projects, and experiences, I gained not only technical knowledge but also valuable life skills that will help me achieve my future goals and career aspirations in the field of Information Technology.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="Contact">
+        <h2 class="heading">contact <span>information</span></h2>
+        <div class="form-container">
+            <form action="#" method="get">
+                    <div class="icons">
+                        <div class="form-container">
+                            <i class="fa-brands fa-facebook"></i>
+                            <span>Renante C. Borja</span>
+                        </div>
+                    <div class="icons">
+                        <div class="form-container">
+                            <i class="fab fa-github"></i>
+                            <span>rznnn24</span>
+                        </div>
+                    <div class="icons">
+                        <div class="form-container">
+                            <i class="fa-solid fa-at"></i>
+                            <span>renanteborja03@gmail.com</span>
+                        </div>
+                    <div class="icons">
+                        <div class="form-container">
+                            <i class="fab fa-instagram"></i>
+                            <span>@_rnbrj</span>
+                        </div>
+                    </div><div class="icons">
+                        <div class="form-container">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>09184931554</span>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        
+        <nav class="navbar">
+            <a href="#Home">home</a>
+			<a href="#About">about</a>
+            <a href="#Projects">projects</a>
+            <a href="#Reflection">reflection</a>
+            <a href="#Contact">contact</a>
+        </nav>
+        <div class="credit"><p><i class="fa fa-copyright" aria-hidden="true"></i> Renante C. Borja <span>||</span> All Rights Reserved    </p></div>
+    </footer>
+
+    <script src="script.js">
+        const menu = document.querySelector('.menu i');
+        const navbar = document.querySelector('.header .navbar');
+
+        menu.onclick=()=>{
+            navbar.classList.toggle('active');
+}
+    </script>
+</body>
+</html>
